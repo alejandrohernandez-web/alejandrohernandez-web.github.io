@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alejandro Hernández | Ingeniería Web Senior, Seguridad &amp; Ecommerce</title>
+  <meta name="description" content="Desarrollo web full-stack, tiendas online de alto rendimiento, hardening de seguridad web, portales institucionales, Moodle LMS y desarrollo acelerado con IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-dark: #0f172a;
+      --bg-dark-soft: #1e293b;
+      --accent-blue: #2563eb;
+      --accent-indigo: #4f46e5;
+      --accent-cyan: #0891b2;
+      --accent-emerald: #059669;
+      --text-dark: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-light: rgba(226, 232, 240, 0.95);
+      --border-active: rgba(37, 99, 235, 0.35);
+      --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 20px 40px -15px rgba(37, 99, 235, 0.14);
+      --gradient-brand: linear-gradient(135deg, #2563eb, #4f46e5);
+      --gradient-text: linear-gradient(135deg, #1d4ed8, #4f46e5, #0891b2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 48%),
+        linear-gradient(to right, rgba(226, 232, 240, 0.4) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.4) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: var(--gradient-brand);
+      color: #ffffff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-body);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-blue);
+    }
+
+    .btn-cta-nav {
+      background: var(--bg-dark);
+      color: #ffffff !important;
+      padding: 10px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-cta-nav:hover {
+      background: var(--accent-blue);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      max-width: 1040px;
+      margin: 72px auto 44px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.45rem;
+      font-weight: 700;
+      line-height: 1.13;
+      color: var(--text-dark);
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 770px;
+      margin: 0 auto 34px;
+    }
+
+    .hero p strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #ffffff;
+      padding: 15px 30px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 42px -10px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-dark);
+      border: 1px solid var(--border-light);
+      padding: 15px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .hero-cv-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .hero-cv-link:hover {
+      color: var(--accent-blue);
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      max-width: 1020px;
+      margin: 46px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 26px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-item {
+      text-align: center;
+      position: relative;
+      padding: 4px 10px;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: var(--border-light);
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section-container {
+      max-width: 1120px;
+      margin: 92px auto;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ===== SERVICES GRID ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card.featured {
+      border-color: rgba(37, 99, 235, 0.45);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 35%);
+    }
+
+    .service-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-active);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: #eff6ff;
+      color: var(--accent-blue);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      border: 1px solid #dbeafe;
+    }
+
+    .service-card h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .service-features {
+      list-style: none;
+      margin-top: auto;
+    }
+
+    .service-features li {
+      font-size: 0.87rem;
+      color: var(--text-body);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-weight: 500;
+    }
+
+    .service-features li::before {
+      content: "✓";
+      color: #ffffff;
+      background: var(--gradient-brand);
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* ===== CASOS DE ÉXITO ===== */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--border-active);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .case-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .case-sector {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .case-metric {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .case-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+
+    .case-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .case-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-body);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* ===== SOBRE MÍ ===== */
+    .about-card {
+      background: var(--bg-dark);
+      color: #e2e8f0;
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.35);
+    }
+
+    .about-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .about-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .about-card p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .about-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-light-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 13px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-light-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .about-pillars {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pillar-item strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .pillar-item span {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      display: block;
+      line-height: 1.45;
+    }
+
+    /* ===== COTIZADOR INTERACTIVO ===== */
+    .calculator-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 44px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .calc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .calc-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    .calc-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .calc-opt {
+      background: var(--bg-subtle);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 20px 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .calc-opt.active {
+      border-color: var(--accent-blue);
+      background: #eff6ff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-opt:hover:not(.active) {
+      background: #e2e8f0;
+    }
+
+    .calc-opt h4 {
+      font-size: 1.02rem;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .calc-opt p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .calc-result {
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 28px 34px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+    }
+
+    .result-eyebrow {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .result-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #38bdf8;
+      line-height: 1.15;
+    }
+
+    .result-note {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    /* ===== CONTACTO ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-info-card {
+      background: var(--bg-subtle);
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-info-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #dbeafe;
+    }
+
+    .contact-meta-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-meta-value {
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+
+    .contact-meta-value.highlight {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .sla-box {
+      background: rgba(37, 99, 235, 0.07);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(37, 99, 235, 0.18);
+    }
+
+    .sla-box strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      margin-bottom: 3px;
+    }
+
+    .sla-box span {
+      font-size: 0.82rem;
+      color: var(--text-body);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-canvas);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg-dark);
+      color: #e2e8f0;
+      padding: 44px 20px;
+      text-align: center;
+      font-size: 0.92rem;
+      margin-top: 90px;
+      border-top: 4px solid var(--accent-blue);
+    }
+
+    footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-sub {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 991px) {
+      header { padding: 14px 24px; }
+      nav { gap: 18px; }
+      .hero h1 { font-size: 2.7rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-options { grid-template-columns: repeat(2, 1fr); }
+      .about-card { grid-template-columns: 1fr; padding: 34px; gap: 26px; }
+      .contact-grid { grid-template-columns: 1fr; padding: 30px; }
+    }
+
+    @media (max-width: 767px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 16px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 16px;
+      }
+
+      .hero { margin: 42px auto 28px; }
+      .hero h1 { font-size: 2.05rem; }
+      .hero p { font-size: 1rem; }
+      .hero-actions { flex-direction: column; max-width: 340px; margin: 0 auto; }
+      .btn-primary, .btn-secondary { width: 100%; }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 34px 16px 0;
+        padding: 20px 14px;
+      }
+
+      .stat-item:not(:last-child)::after { display: none; }
+      .stat-number { font-size: 1.75rem; }
+
+      .section-container { margin: 64px auto; }
+      .section-header h2 { font-size: 1.8rem; }
+      .services-grid, .cases-grid, .calc-options, .form-row, .form-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card, .case-card { padding: 24px 20px; }
+      .about-card { padding: 26px 20px; }
+      .calculator-box { padding: 26px 18px; }
+      .calc-result { flex-direction: column; text-align: center; padding: 24px 20px; }
+      .result-price { font-size: 1.9rem; }
+      .contact-grid { padding: 22px 16px; }
+      .contact-info-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="logo">
+      <span>AH STUDIO</span>
+      <span class="logo-badge">PRO</span>
+    </a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#casos">Casos de Éxito</a>
+      <a href="#sobre-mi">Sobre Mí</a>
+      <a href="#cotizador">Cotizador</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://wa.me/584242249926?text=Hola%20Alejandro,%20vi%20tu%20sitio%20web%20y%20quiero%20conversar%20sobre%20un%20proyecto." class="btn-cta-nav" target="_blank" rel="noopener">
+        WhatsApp Directo
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      Ingeniería Web Senior · Seguridad Auditable &amp; Dirección Creativa · AI-Assisted
+    </div>
+    <h1>Portales Web &amp; Ecommerce<br><span class="gradient-text">Seguros, Ultrarrápidos y Diseñados para Convertir</span></h1>
+    <p>
+      Uno dirección visual senior con arquitectura full-stack en <strong>WordPress, WooCommerce, Shopify, PrestaShop y Moodle LMS</strong>.
+      Optimizados para <strong>Core Web Vitals (90–95+)</strong>, blindados ante auditorías de seguridad y acelerados con flujos de <strong>Inteligencia Artificial</strong>.
+    </p>
+    <div class="hero-actions">
+      <a href="#cotizador" class="btn-primary">Calcular Mi Proyecto</a>
+      <a href="#casos" class="btn-secondary">Ver Casos de Éxito</a>
+    </div>
+    <div>
+      <a href="CV_Alejandro_Hernandez_2026.pdf" class="hero-cv-link" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        ¿Eres reclutador o empresa? Descargar Currículum Vitae (PDF)
+      </a>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">+80</div>
+      <div class="stat-label">Proyectos Web &amp; Ecommerce</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Portales Críticos &amp; LMS</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Hallazgos Críticos en Auditoría</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">90–95+</div>
+      <div class="stat-label">Objetivo PageSpeed &amp; SEO</div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section class="section-container" id="servicios">
+    <div class="section-header">
+      <span class="section-eyebrow">Especialidades Técnicas</span>
+      <h2>Soluciones Web, Seguridad &amp; Ecommerce</h2>
+      <p>Criterio gráfico senior unido a código limpio, arquitectura auditable y rendimiento real en producción.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Servicio 1 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <h3>Desarrollo Web Corporativo &amp; UX/UI</h3>
+        <p>Sitios corporativos y rediseños editoriales construidos a medida para transmitir autoridad y convertir visitas en clientes.</p>
+        <ul class="service-features">
+          <li>Prototipado UX/UI senior (Penpot / Figma)</li>
+          <li>Temas hijo modulares en PHP 8, HTML5, CSS3 y JS</li>
+          <li>Adaptación responsiva hasta tótems 1080×1920px</li>
+          <li>Arquitectura limpia sin código basura ni sobrecarga</li>
+        </ul>
+      </div>
+
+      <!-- Servicio 2 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <h3>Ecommerce &amp; Migraciones Seguras</h3>
+        <p>Tiendas online estructuradas para vender en WooCommerce, Shopify y PrestaShop, con foco en velocidad y conversión.</p>
+        <ul class="service-features">
+          <li>Embudos de compra limpios y sin fricción móvil</li>
+          <li>Integración de pasarelas de pago y catálogos</li>
+          <li>Migraciones completas con redirecciones 301 sin caída SEO</li>
+          <li>SEO transaccional y datos estructurados JSON-LD</li>
+        </ul>
+      </div>
+
+      <!-- Servicio 3 (Destacado) -->
+      <div class="service-card featured">
+        <span class="service-badge">Especialidad</span>
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h3>Seguridad Web, Hardening &amp; Auditorías</h3>
+        <p>Blindaje técnico de sitios WordPress y portales corporativos para superar auditorías externas y prevenir vulnerabilidades.</p>
+        <ul class="service-features">
+          <li>MU-plugins de seguridad en PHP 8 y hardening .htaccess</li>
+          <li>Content-Security-Policy (CSP con nonces) y cabeceras HSTS</li>
+          <li>Remediación de hallazgos OWASP, CVE y WAF (Apache/Nginx)</li>
+          <li>Recuperación de sitios comprometidos o caídos</li>
+        </ul>
+      </div>
+
+      <!-- Servicio 4 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3>Portales Institucionales, Intranets &amp; Moodle</h3>
+        <p>Gestión de entornos complejos de alto tráfico, aulas virtuales y plataformas internas listas para QA y producción.</p>
+        <ul class="service-features">
+          <li>Tematización y soporte en Moodle LMS (4.x / 5.x)</li>
+          <li>Intranets WordPress con autenticación LDAP / SSO</li>
+          <li>Integraciones AJAX / REST API y shortcodes a medida</li>
+          <li>Documentación técnica y control de cambios QA → Prod</li>
+        </ul>
+      </div>
+
+      <!-- Servicio 5 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3>Turbo-Boost Speed &amp; SEO Técnico</h3>
+        <p>Reingeniería de sitios lentos para mejorar posicionamiento orgánico, experiencia móvil y estabilidad ante picos de visitas.</p>
+        <ul class="service-features">
+          <li>Optimización Core Web Vitals (objetivo PageSpeed 90–95+)</li>
+          <li>Configuración de caché avanzada (W3TC / LiteSpeed)</li>
+          <li>SEO técnico multilingüe (WPML), sitemaps y Schema</li>
+          <li>Accesibilidad semántica HTML5 y mejora de LCP/CLS</li>
+        </ul>
+      </div>
+
+      <!-- Servicio 6 -->
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h3>Mantenimiento Proactivo &amp; Flujo con IA</h3>
+        <p>Continuidad operativa confiable y adopción práctica de Inteligencia Artificial para acelerar tu operación digital.</p>
+        <ul class="service-features">
+          <li>Respaldos automatizados y monitoreo continuo de uptime</li>
+          <li>Actualizaciones seguras de núcleo PHP 8, temas y plugins</li>
+          <li>Desarrollo asistido por IA: entregas más rápidas y auditadas</li>
+          <li>Integración de herramientas IA para contenidos y atención</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CASOS DE ÉXITO -->
+  <section class="section-container" id="casos">
+    <div class="section-header">
+      <span class="section-eyebrow">Resultados Verificables</span>
+      <h2>Casos de Éxito y Experiencia en Producción</h2>
+      <p>Ejemplos reales de arquitectura, seguridad y optimización ejecutados en entornos institucionales y comerciales.</p>
+    </div>
+
+    <div class="cases-grid">
+
+      <div class="case-card">
+        <div class="case-top">
+          <span class="case-sector">Portal Institucional · Alto Tráfico</span>
+          <span class="case-metric">Auditoría: 0 Críticos · 0 Altos · 0 Medios</span>
+        </div>
+        <h3>Arquitectura y Blindaje de Portal Nacional de Servicios</h3>
+        <p>Desarrollo de tema hijo modular sobre WordPress/Divi y MU-plugin dedicado en PHP 8 con CSP dinámico por nonces, hardening Apache/.htaccess y caché optimizada para clúster detrás de Nginx y WAF. Aprobado en auditoría externa de producción.</p>
+        <div class="case-tags">
+          <span class="case-tag">WordPress + PHP 8</span>
+          <span class="case-tag">MU-Plugin Seguridad</span>
+          <span class="case-tag">CSP Nonce</span>
+          <span class="case-tag">Apache / Nginx / WAF</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top">
+          <span class="case-sector">Portal Público · Rediseño Integral</span>
+          <span class="case-metric">Apto para Producción · 0 Críticos / Altos</span>
+        </div>
+        <h3>Re-arquitectura Modular, Buscadores y Seguridad Web</h3>
+        <p>Modernización completa de interfaz responsiva, plantillas personalizadas de Custom Post Types, buscadores dinámicos en PHP/JS y endurecimiento integral de cabeceras y formularios tras auditoría técnica.</p>
+        <div class="case-tags">
+          <span class="case-tag">Child Theme v2.0</span>
+          <span class="case-tag">Custom Post Types</span>
+          <span class="case-tag">Hardening OWASP</span>
+          <span class="case-tag">UX Responsivo</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top">
+          <span class="case-sector">Ecommerce B2B/B2C · SEO Técnico</span>
+          <span class="case-metric">PageSpeed 90–95+ · JSON-LD</span>
+        </div>
+        <h3>Tiendas Online Orientadas a Conversión y SEO Avanzado</h3>
+        <p>Diseño, migración sin pérdida de tráfico y optimización técnica de tiendas híbridas (corporativo + boutique WooCommerce/Shopify/PrestaShop) incorporando Schema JSON-LD, velocidad móvil y experiencia de compra limpia.</p>
+        <div class="case-tags">
+          <span class="case-tag">WooCommerce / Shopify</span>
+          <span class="case-tag">JSON-LD Schema</span>
+          <span class="case-tag">Migración 301</span>
+          <span class="case-tag">Core Web Vitals</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top">
+          <span class="case-sector">Educación &amp; Corporativo · Integraciones</span>
+          <span class="case-metric">QA → Producción · APIs &amp; Tótems</span>
+        </div>
+        <h3>Aulas Virtuales Moodle LMS, Intranets y Kioscos Digitales</h3>
+        <p>Adaptación visual y soporte en Moodle 4.x/5.x coordinado con APIs externas de usuarios; intranets WordPress con LDAP/SSO; integraciones AJAX para autocompletado y adaptación de portales para tótems verticales (1080×1920px).</p>
+        <div class="case-tags">
+          <span class="case-tag">Moodle LMS</span>
+          <span class="case-tag">LDAP / SSO</span>
+          <span class="case-tag">REST API / AJAX</span>
+          <span class="case-tag">Tótems 1080×1920</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="section-container" id="sobre-mi">
+    <div class="about-card">
+      <div>
+        <span class="about-eyebrow">Trato Directo · Sin Intermediarios</span>
+        <h2>Hola, soy Alejandro Hernández</h2>
+        <p>
+          A diferencia de una agencia tradicional donde te atiende un vendedor y programa un junior, conmigo trabajas <strong>directamente con un perfil senior híbrido</strong> que domina todo el ciclo: dirección visual, maquetación, programación full-stack, SEO técnico y ciberseguridad web.
+        </p>
+        <p>
+          Mi trayectoria combina dirección creativa y diseño gráfico senior con años de gestión de portales institucionales, ecommerce y aulas virtuales. Hoy potencio esa experiencia con <strong>Desarrollo Asistido por IA</strong> para entregar más rápido, con documentación clara y sin sacrificar calidad ni seguridad.
+        </p>
+        <div class="about-actions">
+          <a href="CV_Alejandro_Hernandez_2026.pdf" target="_blank" rel="noopener" class="btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            Descargar CV (PDF)
+          </a>
+          <a href="https://wa.me/584242249926?text=Hola%20Alejandro,%20me%20gustar%C3%ADa%20agendar%20una%20conversaci%C3%B3n%20breve." target="_blank" rel="noopener" class="btn-light-outline">
+            Conversar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="about-pillars">
+        <div class="pillar-item">
+          <strong>Criterio Senior + Velocidad IA</strong>
+          <span>La IA acelera prototipos, refactorización y auditorías; el criterio senior valida la arquitectura y protege producción.</span>
+        </div>
+        <div class="pillar-item">
+          <strong>Seguridad desde el Día 1</strong>
+          <span>Cabeceras HTTP, CSP, permisos y código limpio pensados para superar auditorías técnicas reales.</span>
+        </div>
+        <div class="pillar-item">
+          <strong>Disponible para Proyectos y Roles Remotos</strong>
+          <span>Colaboración B2B por proyecto, soporte mensual o integración a equipos técnicos en modalidad remota o híbrida.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTIZADOR INTERACTIVO -->
+  <section class="section-container" id="cotizador">
+    <div class="calculator-box">
+      <div class="calc-title">Calculadora de Inversión Estimada</div>
+      <div class="calc-subtitle">Selecciona el servicio para ver un rango referencial y solicitar tu propuesta a medida</div>
+
+      <div class="calc-options" role="tablist" aria-label="Opciones de servicio">
+        <button type="button" class="calc-opt active" onclick="setProject('web', 950, 'Web Corporativa Pro', 'Entrega estimada: 2 a 3 semanas · Incluye UX/UI, SEO base y hardening inicial.', this)">
+          <h4>Web Corporativa Pro</h4>
+          <p>Sitio profesional 5–8 páginas, UX/UI senior, SEO técnico y Core Web Vitals.</p>
+        </button>
+        <button type="button" class="calc-opt" onclick="setProject('ecommerce', 1800, 'Tienda Ecommerce Pro', 'Entrega estimada: 3 a 5 semanas · Incluye catálogo, pasarelas, SEO y seguridad.', this)">
+          <h4>Tienda Ecommerce Pro</h4>
+          <p>WooCommerce, Shopify o PrestaShop, pagos, SEO transaccional y migración segura.</p>
+        </button>
+        <button type="button" class="calc-opt" onclick="setProject('security', 450, 'Auditoría & Blindaje de Seguridad', 'Entrega estimada: 5 a 10 días · Hardening PHP/Apache, CSP, WAF y reporte técnico.', this)">
+          <h4>Blindaje &amp; Seguridad</h4>
+          <p>Remediación de auditorías OWASP/CVE, MU-plugins, CSP con nonces y hardening.</p>
+        </button>
+        <button type="button" class="calc-opt" onclick="setProject('speed', 650, 'Turbo-Boost Speed & SEO Técnico', 'Entrega estimada: 7 a 12 días · Core Web Vitals, caché avanzada y JSON-LD.', this)">
+          <h4>Turbo-Boost &amp; SEO</h4>
+          <p>Optimización de velocidad (90–95+), caché de alto tráfico e indexación técnica.</p>
+        </button>
+      </div>
+
+      <div class="calc-result">
+        <div>
+          <div class="result-eyebrow">Inversión Referencial</div>
+          <div class="result-price" id="calcPrice">Desde $950 USD</div>
+          <div class="result-note" id="calcNote">Entrega estimada: 2 a 3 semanas · Incluye UX/UI, SEO base y hardening inicial.</div>
+        </div>
+        <a id="calcWapp" href="https://wa.me/584242249926?text=Hola%20Alejandro%2C%20me%20interesa%20cotizar%20el%20servicio%20de%20Web%20Corporativa%20Pro%20(desde%20%24950%20USD)." target="_blank" rel="noopener" class="btn-primary">
+          Solicitar Propuesta Formal
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section-container" id="contacto">
+    <div class="section-header">
+      <span class="section-eyebrow">Contacto Directo</span>
+      <h2>Hablemos de Tu Proyecto o Vacante</h2>
+      <p>Escríbeme directamente por WhatsApp o completa el brief y elígelo enviar al instante por WhatsApp o correo electrónico.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Canales Directos -->
+      <div class="contact-info-card">
+        <div>
+          <h3>Canales de Atención</h3>
+
+          <div class="contact-method">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-meta-label">WhatsApp Directo</div>
+              <a href="https://wa.me/584242249926" target="_blank" rel="noopener" class="contact-meta-value highlight">+58 424-224-9926</a>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-meta-label">Correo Electrónico</div>
+              <a href="mailto:groucho300@gmail.com" class="contact-meta-value">groucho300@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-meta-label">Ubicación &amp; Modalidad</div>
+              <div class="contact-meta-value">Caracas, Venezuela · Remoto / Global B2B</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sla-box">
+          <strong>Tiempo de Respuesta en Horario Laboral</strong>
+          <span>WhatsApp en menos de 2 horas y correos formales en un máximo de 12 horas hábiles.</span>
+        </div>
+      </div>
+
+      <!-- Formulario Funcional -->
+      <div>
+        <!-- Nota técnica: Si luego activas Web3Forms o Formspree, puedes conectar el endpoint en el script inferior sin cambiar el diseño -->
+        <form class="contact-form" id="briefForm" onsubmit="sendViaWhatsApp(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Tu Nombre *</label>
+              <input type="text" id="nombre" class="form-control" placeholder="Ej. Carlos Mendoza" required>
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / Marca</label>
+              <input type="text" id="empresa" class="form-control" placeholder="Ej. Innova Tech C.A.">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo Electrónico *</label>
+              <input type="email" id="email" class="form-control" placeholder="carlos@empresa.com" required>
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp</label>
+              <input type="tel" id="telefono" class="form-control" placeholder="+58 412 000 0000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="servicio">Servicio o Motivo de Contacto</label>
+            <select id="servicio" class="form-control">
+              <option value="Web Corporativa Pro">Desarrollo Web Corporativo &amp; UX/UI</option>
+              <option value="Tienda Ecommerce Pro">Tienda Online / Migración Ecommerce</option>
+              <option value="Auditoría y Blindaje de Seguridad Web">Seguridad Web, Hardening y Auditorías</option>
+              <option value="Portales Institucionales / Moodle LMS">Portales Institucionales, Intranet o Moodle LMS</option>
+              <option value="Turbo-Boost Speed y SEO Técnico">Turbo-Boost Speed &amp; SEO Técnico</option>
+              <option value="Mantenimiento Proactivo e IA">Mantenimiento Proactivo &amp; Integración IA</option>
+              <option value="Oportunidad Laboral / Colaboración Senior">Oportunidad Laboral / Colaboración Remota</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Detalles del Proyecto *</label>
+            <textarea id="mensaje" rows="4" class="form-control" placeholder="Cuéntame brevemente qué necesitas, tu URL actual (si existe) y el plazo deseado..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Enviar Brief por WhatsApp</button>
+            <button type="button" class="btn-secondary" onclick="sendViaEmail()">Enviar por Correo</button>
+          </div>
+
+          <div id="formFeedback" class="form-feedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Alejandro de Jesús Hernández Piñero · Ingeniería Web Senior, Seguridad &amp; Dirección Creativa.</p>
+    <p class="footer-sub">
+      Caracas, Venezuela · Servicios Globales B2B &amp; Modalidad Remota &nbsp;·&nbsp;
+      <a href="CV_Alejandro_Hernandez_2026.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a>
+    </p>
+  </footer>
+
+  <script>
+    function setProject(type, price, label, note, el) {
+      document.querySelectorAll('.calc-opt').forEach(function (opt) {
+        opt.classList.remove('active');
+      });
+      el.classList.add('active');
+
+      var formattedPrice = price.toLocaleString('en-US');
+      document.getElementById('calcPrice').textContent = 'Desde $' + formattedPrice + ' USD';
+      document.getElementById('calcNote').textContent = note;
+
+      var msg = 'Hola Alejandro, me interesa cotizar el servicio de ' + label + ' (desde $' + formattedPrice + ' USD).';
+      document.getElementById('calcWapp').href = 'https://wa.me/584242249926?text=' + encodeURIComponent(msg);
+    }
+
+    function buildBriefText() {
+      var nombre = document.getElementById('nombre').value.trim();
+      var empresa = document.getElementById('empresa').value.trim() || 'No especificada';
+      var email = document.getElementById('email').value.trim();
+      var telefono = document.getElementById('telefono').value.trim() || 'No especificado';
+      var servicio = document.getElementById('servicio').value;
+      var mensaje = document.getElementById('mensaje').value.trim();
+
+      return {
+        nombre: nombre,
+        email: email,
+        servicio: servicio,
+        mensaje: mensaje,
+        fullText:
+          'Hola Alejandro, te escribo desde tu sitio web:\n\n' +
+          '• Nombre: ' + nombre + '\n' +
+          '• Empresa/Marca: ' + empresa + '\n' +
+          '• Email: ' + email + '\n' +
+          '• Teléfono: ' + telefono + '\n' +
+          '• Servicio: ' + servicio + '\n' +
+          '• Detalles: ' + mensaje
+      };
+    }
+
+    function showFeedback(text) {
+      var box = document.getElementById('formFeedback');
+      box.textContent = text;
+      box.style.display = 'block';
+    }
+
+    function sendViaWhatsApp(event) {
+      event.preventDefault();
+      var brief = buildBriefText();
+      var url = 'https://wa.me/584242249926?text=' + encodeURIComponent(brief.fullText);
+      window.open(url, '_blank', 'noopener');
+      showFeedback('Se abrió WhatsApp con tu solicitud prellenada. Si no se abrió la ventana, escríbenos directo al +58 424-224-9926.');
+    }
+
+    function sendViaEmail() {
+      var form = document.getElementById('briefForm');
+      if (!form.reportValidity()) return;
+      var brief = buildBriefText();
+      var subject = 'Solicitud de Cotización — ' + brief.servicio + ' (' + brief.nombre + ')';
+      var mailto = 'mailto:groucho300@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(brief.fullText);
+      window.location.href = mailto;
+      showFeedback('Se abrió tu cliente de correo con el mensaje listo para enviar a groucho300@gmail.com.');
+    }
+  </script>
+</body>
+</html>
