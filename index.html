@@ -499,7 +499,7 @@
       Optimizados para <strong>Core Web Vitals (90–95+)</strong>, blindados ante auditorías de seguridad y acelerados con flujos de <strong>Desarrollo Asistido por IA</strong>.
     </p>
     <div class="hero-actions">
-      <a href="#cotizador" class="btn-primary">Calcular Mi Proyecto</a>
+      <a href="#cotizador" class="btn-primary">Cotizar Mi Proyecto</a>
       <a href="portafolio.html" class="btn-secondary">Ver Portafolio &amp; Proyectos</a>
     </div>
     <div>
@@ -738,23 +738,23 @@
 
   <section class="section-container" id="cotizador">
     <div class="calculator-box">
-      <div class="calc-title">Calculadora de Inversión Estimada</div>
-      <div class="calc-subtitle">Selecciona el servicio para ver un rango referencial y solicitar tu propuesta a medida</div>
+      <div class="calc-title">Configurador de Proyecto &amp; Plazos</div>
+      <div class="calc-subtitle">Selecciona el servicio que necesitas para ver el alcance estimado y solicitar tu propuesta a medida</div>
 
       <div class="calc-options" role="tablist" aria-label="Opciones de servicio">
-        <button type="button" class="calc-opt active" onclick="setProject('web', 950, 'Web Corporativa Pro', 'Entrega estimada: 2 a 3 semanas · Incluye UX/UI, SEO base y hardening inicial.', this)">
+        <button type="button" class="calc-opt active" onclick="setProject('Web Corporativa Pro', 'Entrega estimada: 2 a 3 semanas', 'Incluye arquitectura UX/UI senior, maquetación responsiva, SEO base y hardening inicial.', this)">
           <h4>Web Corporativa Pro</h4>
           <p>Sitio profesional 5–8 páginas, UX/UI senior, SEO técnico y Core Web Vitals.</p>
         </button>
-        <button type="button" class="calc-opt" onclick="setProject('ecommerce', 1800, 'Tienda Ecommerce Pro', 'Entrega estimada: 3 a 5 semanas · Incluye catálogo, pasarelas, SEO y seguridad.', this)">
+        <button type="button" class="calc-opt" onclick="setProject('Tienda Ecommerce Pro', 'Entrega estimada: 3 a 5 semanas', 'Incluye catálogo, pasarelas de pago, SEO transaccional, optimización móvil y migración segura.', this)">
           <h4>Tienda Ecommerce Pro</h4>
           <p>WooCommerce, Shopify o PrestaShop, pagos, SEO transaccional y migración segura.</p>
         </button>
-        <button type="button" class="calc-opt" onclick="setProject('security', 450, 'Auditoría & Blindaje de Seguridad', 'Entrega estimada: 5 a 10 días · Hardening PHP/Apache, CSP, WAF y reporte técnico.', this)">
+        <button type="button" class="calc-opt" onclick="setProject('Auditoría & Blindaje de Seguridad Web', 'Entrega estimada: 5 a 10 días hábiles', 'Incluye diagnóstico inicial, hardening PHP/Apache (.htaccess), CSP, WAF y reporte técnico.', this)">
           <h4>Blindaje &amp; Seguridad</h4>
           <p>Remediación de auditorías OWASP/CVE, MU-plugins, CSP con nonces y hardening.</p>
         </button>
-        <button type="button" class="calc-opt" onclick="setProject('speed', 650, 'Turbo-Boost Speed & SEO Técnico', 'Entrega estimada: 7 a 12 días · Core Web Vitals, caché avanzada y JSON-LD.', this)">
+        <button type="button" class="calc-opt" onclick="setProject('Turbo-Boost Speed & SEO Técnico', 'Entrega estimada: 7 a 12 días hábiles', 'Incluye diagnóstico de velocidad, optimización Core Web Vitals (90–95+), caché avanzada y JSON-LD.', this)">
           <h4>Turbo-Boost &amp; SEO</h4>
           <p>Optimización de velocidad (90–95+), caché de alto tráfico e indexación técnica.</p>
         </button>
@@ -762,12 +762,12 @@
 
       <div class="calc-result">
         <div>
-          <div class="result-eyebrow">Inversión Referencial</div>
-          <div class="result-price" id="calcPrice">Desde $950 USD</div>
-          <div class="result-note" id="calcNote">Entrega estimada: 2 a 3 semanas · Incluye UX/UI, SEO base y hardening inicial.</div>
+          <div class="result-eyebrow">Cotización a Medida · <span id="calcTimeline">Entrega estimada: 2 a 3 semanas</span></div>
+          <div class="result-price" id="calcPrice">Web Corporativa Pro</div>
+          <div class="result-note" id="calcNote">Incluye arquitectura UX/UI senior, maquetación responsiva, SEO base y hardening inicial.</div>
         </div>
-        <a id="calcWapp" href="https://wa.me/584242249926?text=Hola%20Alejandro%2C%20me%20interesa%20cotizar%20el%20servicio%20de%20Web%20Corporativa%20Pro%20(desde%20%24950%20USD)." target="_blank" rel="noopener" class="btn-primary">
-          Solicitar Propuesta Formal
+        <a id="calcWapp" href="https://wa.me/584242249926?text=Hola%20Alejandro%2C%20me%20interesa%20solicitar%20una%20cotizaci%C3%B3n%20a%20medida%20para%20el%20servicio%20de%20Web%20Corporativa%20Pro." target="_blank" rel="noopener" class="btn-primary">
+          Cotizar por WhatsApp
         </a>
       </div>
     </div>
@@ -898,13 +898,13 @@
   </footer>
 
   <script>
-    function setProject(type, price, label, note, el) {
+    function setProject(label, timeline, note, el) {
       document.querySelectorAll('.calc-opt').forEach(function (opt) { opt.classList.remove('active'); });
       el.classList.add('active');
-      var formattedPrice = price.toLocaleString('en-US');
-      document.getElementById('calcPrice').textContent = 'Desde $' + formattedPrice + ' USD';
+      document.getElementById('calcPrice').textContent = label;
+      document.getElementById('calcTimeline').textContent = timeline;
       document.getElementById('calcNote').textContent = note;
-      var msg = 'Hola Alejandro, me interesa cotizar el servicio de ' + label + ' (desde $' + formattedPrice + ' USD).';
+      var msg = 'Hola Alejandro, me interesa solicitar una cotización a medida para el servicio de ' + label + '.';
       document.getElementById('calcWapp').href = 'https://wa.me/584242249926?text=' + encodeURIComponent(msg);
     }
 
