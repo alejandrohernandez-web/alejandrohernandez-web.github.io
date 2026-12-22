@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alejandro Hernández | Ingeniería Web Senior, Seguridad &amp; Ecommerce</title>
   <meta name="description" content="Desarrollo web full-stack, tiendas online de alto rendimiento, hardening de seguridad web, portales institucionales, Moodle LMS y desarrollo acelerado con IA.">
+  <link rel="canonical" href="https://alejandrohernandez-web.github.io/">
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Alejandro Hernández — AH Studio">
+  <meta property="og:url" content="https://alejandrohernandez-web.github.io/">
+  <meta property="og:title" content="Alejandro Hernández | Ingeniería Web Senior, Seguridad &amp; Ecommerce">
+  <meta property="og:description" content="Portales web, tiendas online (WordPress, WooCommerce, Shopify, Moodle), hardening OWASP/CSP y desarrollo asistido por IA. +80 proyectos y 12 portales críticos.">
+  <meta property="og:image" content="https://alejandrohernandez-web.github.io/og-preview.png">
+  <meta property="og:image:secure_url" content="https://alejandrohernandez-web.github.io/og-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alejandro Hernández — Ingeniería Web Senior, Seguridad Web y Ecommerce">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alejandro Hernández | Ingeniería Web Senior, Seguridad &amp; Ecommerce">
+  <meta name="twitter:description" content="Portales web, ecommerce, hardening OWASP/CSP y desarrollo asistido por IA. +80 proyectos y auditorías aprobadas.">
+  <meta name="twitter:image" content="https://alejandrohernandez-web.github.io/og-preview.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -32,15 +54,8 @@
       --gradient-text: linear-gradient(135deg, #1d4ed8, #4f46e5, #0891b2);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -55,7 +70,6 @@
       background-size: 100% 100%, 40px 40px, 40px 40px;
     }
 
-    /* ===== HEADER ===== */
     header {
       position: sticky;
       top: 0;
@@ -93,23 +107,9 @@
       letter-spacing: 0.05em;
     }
 
-    nav {
-      display: flex;
-      gap: 26px;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--text-body);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent-blue);
-    }
+    nav { display: flex; gap: 26px; align-items: center; }
+    nav a { color: var(--text-body); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.2s ease; }
+    nav a:hover { color: var(--accent-blue); }
 
     .btn-cta-nav {
       background: var(--bg-dark);
@@ -125,20 +125,9 @@
       align-items: center;
       gap: 8px;
     }
+    .btn-cta-nav:hover { background: var(--accent-blue); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
 
-    .btn-cta-nav:hover {
-      background: var(--accent-blue);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      max-width: 1040px;
-      margin: 72px auto 44px;
-      padding: 0 20px;
-      text-align: center;
-    }
+    .hero { max-width: 1040px; margin: 72px auto 44px; padding: 0 20px; text-align: center; }
 
     .hero-pill {
       display: inline-flex;
@@ -155,13 +144,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .hero-pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      display: inline-block;
-    }
+    .hero-pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-emerald); display: inline-block; }
 
     .hero h1 {
       font-family: 'Space Grotesk', sans-serif;
@@ -173,32 +156,10 @@
       margin-bottom: 22px;
     }
 
-    .gradient-text {
-      background: var(--gradient-text);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 770px;
-      margin: 0 auto 34px;
-    }
-
-    .hero p strong {
-      color: var(--text-dark);
-      font-weight: 600;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .gradient-text { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 770px; margin: 0 auto 34px; }
+    .hero p strong { color: var(--text-dark); font-weight: 600; }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
 
     .btn-primary {
       background: var(--gradient-brand);
@@ -218,11 +179,7 @@
       gap: 8px;
       font-family: inherit;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 20px 42px -10px rgba(37, 99, 235, 0.38);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 42px -10px rgba(37, 99, 235, 0.38); }
 
     .btn-secondary {
       background: var(--bg-surface);
@@ -242,12 +199,7 @@
       cursor: pointer;
       font-family: inherit;
     }
-
-    .btn-secondary:hover {
-      background: var(--bg-subtle);
-      border-color: #cbd5e1;
-      transform: translateY(-1px);
-    }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: #cbd5e1; transform: translateY(-1px); }
 
     .hero-cv-link {
       display: inline-flex;
@@ -260,12 +212,8 @@
       text-decoration: none;
       transition: color 0.2s ease;
     }
+    .hero-cv-link:hover { color: var(--accent-blue); }
 
-    .hero-cv-link:hover {
-      color: var(--accent-blue);
-    }
-
-    /* ===== STATS BAR ===== */
     .stats-bar {
       max-width: 1020px;
       margin: 46px auto 0;
@@ -279,83 +227,18 @@
       box-shadow: var(--shadow-md);
     }
 
-    .stat-item {
-      text-align: center;
-      position: relative;
-      padding: 4px 10px;
-    }
+    .stat-item { text-align: center; position: relative; padding: 4px 10px; }
+    .stat-item:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 18%; height: 64%; width: 1px; background: var(--border-light); }
+    .stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 2.15rem; font-weight: 700; color: var(--accent-blue); line-height: 1.15; margin-bottom: 4px; }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
 
-    .stat-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 18%;
-      height: 64%;
-      width: 1px;
-      background: var(--border-light);
-    }
+    .section-container { max-width: 1120px; margin: 92px auto; padding: 0 20px; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-blue); margin-bottom: 10px; }
+    .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2.35rem; font-weight: 700; color: var(--text-dark); letter-spacing: -0.02em; margin-bottom: 12px; }
+    .section-header p { color: var(--text-muted); font-size: 1.06rem; max-width: 680px; margin: 0 auto; }
 
-    .stat-number {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.15rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      line-height: 1.15;
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-    }
-
-    /* ===== SECTIONS ===== */
-    .section-container {
-      max-width: 1120px;
-      margin: 92px auto;
-      padding: 0 20px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 52px;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-blue);
-      margin-bottom: 10px;
-    }
-
-    .section-header h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.35rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.06rem;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    /* ===== SERVICES GRID ===== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
     .service-card {
       background: var(--bg-surface);
@@ -369,10 +252,7 @@
       flex-direction: column;
     }
 
-    .service-card.featured {
-      border-color: rgba(37, 99, 235, 0.45);
-      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 35%);
-    }
+    .service-card.featured { border-color: rgba(37, 99, 235, 0.45); background: linear-gradient(180deg, #f8fbff 0%, #ffffff 35%); }
 
     .service-badge {
       position: absolute;
@@ -388,11 +268,7 @@
       border-radius: 999px;
     }
 
-    .service-card:hover {
-      border-color: var(--border-active);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
+    .service-card:hover { border-color: var(--border-active); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 
     .service-icon {
       width: 52px;
@@ -407,35 +283,10 @@
       border: 1px solid #dbeafe;
     }
 
-    .service-card h3 {
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-      margin-bottom: 18px;
-    }
-
-    .service-features {
-      list-style: none;
-      margin-top: auto;
-    }
-
-    .service-features li {
-      font-size: 0.87rem;
-      color: var(--text-body);
-      margin-bottom: 9px;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-weight: 500;
-    }
-
+    .service-card h3 { font-size: 1.22rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; line-height: 1.3; }
+    .service-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 18px; }
+    .service-features { list-style: none; margin-top: auto; }
+    .service-features li { font-size: 0.87rem; color: var(--text-body); margin-bottom: 9px; display: flex; align-items: flex-start; gap: 9px; font-weight: 500; }
     .service-features li::before {
       content: "✓";
       color: #ffffff;
@@ -452,12 +303,7 @@
       margin-top: 2px;
     }
 
-    /* ===== CASOS DE ÉXITO ===== */
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
+    .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
     .case-card {
       background: var(--bg-surface);
@@ -470,71 +316,15 @@
       gap: 14px;
       transition: all 0.25s ease;
     }
+    .case-card:hover { border-color: var(--border-active); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .case-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .case-sector { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .case-metric { font-size: 0.76rem; font-weight: 700; color: #065f46; background: #d1fae5; border: 1px solid #a7f3d0; padding: 4px 11px; border-radius: 999px; }
+    .case-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.28rem; font-weight: 700; color: var(--text-dark); line-height: 1.3; }
+    .case-card p { font-size: 0.93rem; color: var(--text-muted); }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 4px; }
+    .case-tag { font-size: 0.76rem; font-weight: 600; color: var(--text-body); background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 4px 10px; border-radius: 8px; }
 
-    .case-card:hover {
-      border-color: var(--border-active);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .case-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .case-sector {
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .case-metric {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #065f46;
-      background: #d1fae5;
-      border: 1px solid #a7f3d0;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .case-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.3;
-    }
-
-    .case-card p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-    }
-
-    .case-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .case-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-body);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    /* ===== SOBRE MÍ ===== */
     .about-card {
       background: var(--bg-dark);
       color: #e2e8f0;
@@ -547,37 +337,10 @@
       box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.35);
     }
 
-    .about-eyebrow {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #38bdf8;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-
-    .about-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.05rem;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-
-    .about-card p {
-      color: #cbd5e1;
-      font-size: 0.98rem;
-      margin-bottom: 14px;
-    }
-
-    .about-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-    }
+    .about-eyebrow { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #38bdf8; margin-bottom: 10px; display: inline-block; }
+    .about-card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2.05rem; font-weight: 700; color: #ffffff; line-height: 1.2; margin-bottom: 16px; }
+    .about-card p { color: #cbd5e1; font-size: 0.98rem; margin-bottom: 14px; }
+    .about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
     .btn-light-outline {
       background: rgba(255, 255, 255, 0.08);
@@ -593,67 +356,16 @@
       gap: 8px;
       transition: all 0.2s ease;
     }
+    .btn-light-outline:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); }
 
-    .btn-light-outline:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.4);
-    }
+    .about-pillars { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+    .pillar-item strong { display: block; color: #ffffff; font-size: 0.95rem; margin-bottom: 3px; }
+    .pillar-item span { font-size: 0.85rem; color: #94a3b8; display: block; line-height: 1.45; }
 
-    .about-pillars {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .pillar-item strong {
-      display: block;
-      color: #ffffff;
-      font-size: 0.95rem;
-      margin-bottom: 3px;
-    }
-
-    .pillar-item span {
-      font-size: 0.85rem;
-      color: #94a3b8;
-      display: block;
-      line-height: 1.45;
-    }
-
-    /* ===== COTIZADOR INTERACTIVO ===== */
-    .calculator-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 24px;
-      padding: 44px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .calc-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 8px;
-      text-align: center;
-    }
-
-    .calc-subtitle {
-      text-align: center;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      font-size: 1rem;
-    }
-
-    .calc-options {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
-    }
+    .calculator-box { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 24px; padding: 44px; box-shadow: var(--shadow-lg); }
+    .calc-title { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; text-align: center; }
+    .calc-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 32px; font-size: 1rem; }
+    .calc-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
 
     .calc-opt {
       background: var(--bg-subtle);
@@ -666,29 +378,10 @@
       font-family: inherit;
       width: 100%;
     }
-
-    .calc-opt.active {
-      border-color: var(--accent-blue);
-      background: #eff6ff;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .calc-opt:hover:not(.active) {
-      background: #e2e8f0;
-    }
-
-    .calc-opt h4 {
-      font-size: 1.02rem;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .calc-opt p {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
+    .calc-opt.active { border-color: var(--accent-blue); background: #eff6ff; box-shadow: var(--shadow-sm); }
+    .calc-opt:hover:not(.active) { background: #e2e8f0; }
+    .calc-opt h4 { font-size: 1.02rem; color: var(--text-dark); margin-bottom: 6px; font-weight: 700; }
+    .calc-opt p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.45; }
 
     .calc-result {
       background: var(--bg-dark);
@@ -701,31 +394,10 @@
       gap: 20px;
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
     }
+    .result-eyebrow { font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 4px; }
+    .result-price { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: #38bdf8; line-height: 1.15; }
+    .result-note { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
 
-    .result-eyebrow {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .result-price {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #38bdf8;
-      line-height: 1.15;
-    }
-
-    .result-note {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-
-    /* ===== CONTACTO ===== */
     .contact-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.25fr;
@@ -737,171 +409,32 @@
       box-shadow: var(--shadow-lg);
     }
 
-    .contact-info-card {
-      background: var(--bg-subtle);
-      border-radius: 18px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
+    .contact-info-card { background: var(--bg-subtle); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .contact-info-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; color: var(--text-dark); margin-bottom: 18px; }
+    .contact-method { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .contact-icon { width: 44px; height: 44px; min-width: 44px; border-radius: 12px; background: #eff6ff; color: var(--accent-blue); display: flex; align-items: center; justify-content: center; border: 1px solid #dbeafe; }
+    .contact-meta-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-meta-value { color: var(--text-dark); font-weight: 600; font-size: 0.94rem; text-decoration: none; }
+    .contact-meta-value.highlight { color: var(--accent-blue); font-weight: 700; }
 
-    .contact-info-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
-      color: var(--text-dark);
-      margin-bottom: 18px;
-    }
+    .sla-box { background: rgba(37, 99, 235, 0.07); padding: 16px; border-radius: 12px; border: 1px solid rgba(37, 99, 235, 0.18); }
+    .sla-box strong { display: block; font-size: 0.85rem; color: var(--accent-blue); margin-bottom: 3px; }
+    .sla-box span { font-size: 0.82rem; color: var(--text-body); }
 
-    .contact-method {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.86rem; font-weight: 700; color: var(--text-dark); }
+    .form-control { width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border-light); background: var(--bg-canvas); font-family: inherit; font-size: 0.94rem; color: var(--text-dark); transition: all 0.2s ease; }
+    .form-control:focus { outline: none; border-color: var(--accent-blue); background: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-top: 4px; }
+    .form-feedback { display: none; padding: 12px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
 
-    .contact-icon {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      border-radius: 12px;
-      background: #eff6ff;
-      color: var(--accent-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #dbeafe;
-    }
+    footer { background: var(--bg-dark); color: #e2e8f0; padding: 44px 20px; text-align: center; font-size: 0.92rem; margin-top: 90px; border-top: 4px solid var(--accent-blue); }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    .footer-sub { margin-top: 8px; font-size: 0.84rem; color: #94a3b8; }
 
-    .contact-meta-label {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .contact-meta-value {
-      color: var(--text-dark);
-      font-weight: 600;
-      font-size: 0.94rem;
-      text-decoration: none;
-    }
-
-    .contact-meta-value.highlight {
-      color: var(--accent-blue);
-      font-weight: 700;
-    }
-
-    .sla-box {
-      background: rgba(37, 99, 235, 0.07);
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(37, 99, 235, 0.18);
-    }
-
-    .sla-box strong {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--accent-blue);
-      margin-bottom: 3px;
-    }
-
-    .sla-box span {
-      font-size: 0.82rem;
-      color: var(--text-body);
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 12px 15px;
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-      background: var(--bg-canvas);
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--text-dark);
-      transition: all 0.2s ease;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .form-actions {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .form-feedback {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-
-    /* ===== FOOTER ===== */
-    footer {
-      background: var(--bg-dark);
-      color: #e2e8f0;
-      padding: 44px 20px;
-      text-align: center;
-      font-size: 0.92rem;
-      margin-top: 90px;
-      border-top: 4px solid var(--accent-blue);
-    }
-
-    footer a {
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-sub {
-      margin-top: 8px;
-      font-size: 0.84rem;
-      color: #94a3b8;
-    }
-
-    /* ===== RESPONSIVE ===== */
     @media (max-width: 991px) {
       header { padding: 14px 24px; }
       nav { gap: 18px; }
@@ -913,39 +446,19 @@
     }
 
     @media (max-width: 767px) {
-      header {
-        flex-direction: column;
-        gap: 12px;
-        padding: 14px 16px;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 16px;
-      }
-
+      header { flex-direction: column; gap: 12px; padding: 14px 16px; }
+      nav { flex-wrap: wrap; justify-content: center; gap: 12px 16px; }
       .hero { margin: 42px auto 28px; }
       .hero h1 { font-size: 2.05rem; }
       .hero p { font-size: 1rem; }
       .hero-actions { flex-direction: column; max-width: 340px; margin: 0 auto; }
       .btn-primary, .btn-secondary { width: 100%; }
-
-      .stats-bar {
-        grid-template-columns: repeat(2, 1fr);
-        margin: 34px 16px 0;
-        padding: 20px 14px;
-      }
-
+      .stats-bar { grid-template-columns: repeat(2, 1fr); margin: 34px 16px 0; padding: 20px 14px; }
       .stat-item:not(:last-child)::after { display: none; }
       .stat-number { font-size: 1.75rem; }
-
       .section-container { margin: 64px auto; }
       .section-header h2 { font-size: 1.8rem; }
-      .services-grid, .cases-grid, .calc-options, .form-row, .form-actions {
-        grid-template-columns: 1fr;
-      }
-
+      .services-grid, .cases-grid, .calc-options, .form-row, .form-actions { grid-template-columns: 1fr; }
       .service-card, .case-card { padding: 24px 20px; }
       .about-card { padding: 26px 20px; }
       .calculator-box { padding: 26px 18px; }
@@ -958,7 +471,6 @@
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
     <a href="#" class="logo">
       <span>AH STUDIO</span>
@@ -976,7 +488,6 @@
     </nav>
   </header>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-pill">
       <span class="hero-pill-dot"></span>
@@ -999,7 +510,6 @@
     </div>
   </section>
 
-  <!-- STATS BAR -->
   <div class="stats-bar">
     <div class="stat-item">
       <div class="stat-number">+80</div>
@@ -1019,7 +529,6 @@
     </div>
   </div>
 
-  <!-- SERVICIOS -->
   <section class="section-container" id="servicios">
     <div class="section-header">
       <span class="section-eyebrow">Especialidades Técnicas</span>
@@ -1028,8 +537,6 @@
     </div>
 
     <div class="services-grid">
-
-      <!-- Servicio 1 -->
       <div class="service-card">
         <div class="service-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
@@ -1044,7 +551,6 @@
         </ul>
       </div>
 
-      <!-- Servicio 2 -->
       <div class="service-card">
         <div class="service-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -1059,7 +565,6 @@
         </ul>
       </div>
 
-      <!-- Servicio 3 (Destacado) -->
       <div class="service-card featured">
         <span class="service-badge">Especialidad</span>
         <div class="service-icon">
@@ -1075,7 +580,6 @@
         </ul>
       </div>
 
-      <!-- Servicio 4 -->
       <div class="service-card">
         <div class="service-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
@@ -1090,7 +594,6 @@
         </ul>
       </div>
 
-      <!-- Servicio 5 -->
       <div class="service-card">
         <div class="service-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -1105,7 +608,6 @@
         </ul>
       </div>
 
-      <!-- Servicio 6 -->
       <div class="service-card">
         <div class="service-icon">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
@@ -1119,11 +621,9 @@
           <li>Integración de herramientas IA para contenidos y atención</li>
         </ul>
       </div>
-
     </div>
   </section>
 
-  <!-- CASOS DE ÉXITO -->
   <section class="section-container" id="casos">
     <div class="section-header">
       <span class="section-eyebrow">Resultados Verificables</span>
@@ -1132,7 +632,6 @@
     </div>
 
     <div class="cases-grid">
-
       <div class="case-card">
         <div class="case-top">
           <span class="case-sector">Portal Institucional · Alto Tráfico</span>
@@ -1192,11 +691,9 @@
           <span class="case-tag">Tótems 1080×1920</span>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- SOBRE MÍ -->
   <section class="section-container" id="sobre-mi">
     <div class="about-card">
       <div>
@@ -1213,8 +710,8 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
             Descargar CV (PDF)
           </a>
-          <a href="https://wa.me/584242249926?text=Hola%20Alejandro,%20me%20gustar%C3%ADa%20agendar%20una%20conversaci%C3%B3n%20breve." target="_blank" rel="noopener" class="btn-light-outline">
-            Conversar por WhatsApp
+          <a href="https://www.linkedin.com/in/alejandro-hernandez-web" target="_blank" rel="noopener" class="btn-light-outline">
+            Ver LinkedIn
           </a>
         </div>
       </div>
@@ -1236,7 +733,6 @@
     </div>
   </section>
 
-  <!-- COTIZADOR INTERACTIVO -->
   <section class="section-container" id="cotizador">
     <div class="calculator-box">
       <div class="calc-title">Calculadora de Inversión Estimada</div>
@@ -1274,16 +770,14 @@
     </div>
   </section>
 
-  <!-- CONTACTO -->
   <section class="section-container" id="contacto">
     <div class="section-header">
       <span class="section-eyebrow">Contacto Directo</span>
       <h2>Hablemos de Tu Proyecto o Vacante</h2>
-      <p>Escríbeme directamente por WhatsApp o completa el brief y elígelo enviar al instante por WhatsApp o correo electrónico.</p>
+      <p>Escríbeme directamente por WhatsApp o completa el brief y envíalo al instante por WhatsApp o correo electrónico.</p>
     </div>
 
     <div class="contact-grid">
-      <!-- Canales Directos -->
       <div class="contact-info-card">
         <div>
           <h3>Canales de Atención</h3>
@@ -1310,6 +804,20 @@
 
           <div class="contact-method">
             <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-meta-label">LinkedIn &amp; GitHub</div>
+              <div class="contact-meta-value">
+                <a href="https://www.linkedin.com/in/alejandro-hernandez-web" target="_blank" rel="noopener" class="contact-meta-value highlight">LinkedIn</a>
+                &nbsp;·&nbsp;
+                <a href="https://github.com/alejandrohernandez-web" target="_blank" rel="noopener" class="contact-meta-value highlight">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
@@ -1325,9 +833,7 @@
         </div>
       </div>
 
-      <!-- Formulario Funcional -->
       <div>
-        <!-- Nota técnica: Si luego activas Web3Forms o Formspree, puedes conectar el endpoint en el script inferior sin cambiar el diseño -->
         <form class="contact-form" id="briefForm" onsubmit="sendViaWhatsApp(event)">
           <div class="form-row">
             <div class="form-group">
@@ -1380,26 +886,23 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <p>© 2026 Alejandro de Jesús Hernández Piñero · Ingeniería Web Senior, Seguridad &amp; Dirección Creativa.</p>
     <p class="footer-sub">
       Caracas, Venezuela · Servicios Globales B2B &amp; Modalidad Remota &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/alejandro-hernandez-web" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+      <a href="https://github.com/alejandrohernandez-web" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
       <a href="CV_Alejandro_Hernandez_2026.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a>
     </p>
   </footer>
 
   <script>
     function setProject(type, price, label, note, el) {
-      document.querySelectorAll('.calc-opt').forEach(function (opt) {
-        opt.classList.remove('active');
-      });
+      document.querySelectorAll('.calc-opt').forEach(function (opt) { opt.classList.remove('active'); });
       el.classList.add('active');
-
       var formattedPrice = price.toLocaleString('en-US');
       document.getElementById('calcPrice').textContent = 'Desde $' + formattedPrice + ' USD';
       document.getElementById('calcNote').textContent = note;
-
       var msg = 'Hola Alejandro, me interesa cotizar el servicio de ' + label + ' (desde $' + formattedPrice + ' USD).';
       document.getElementById('calcWapp').href = 'https://wa.me/584242249926?text=' + encodeURIComponent(msg);
     }
@@ -1411,12 +914,9 @@
       var telefono = document.getElementById('telefono').value.trim() || 'No especificado';
       var servicio = document.getElementById('servicio').value;
       var mensaje = document.getElementById('mensaje').value.trim();
-
       return {
         nombre: nombre,
-        email: email,
         servicio: servicio,
-        mensaje: mensaje,
         fullText:
           'Hola Alejandro, te escribo desde tu sitio web:\n\n' +
           '• Nombre: ' + nombre + '\n' +
@@ -1437,8 +937,7 @@
     function sendViaWhatsApp(event) {
       event.preventDefault();
       var brief = buildBriefText();
-      var url = 'https://wa.me/584242249926?text=' + encodeURIComponent(brief.fullText);
-      window.open(url, '_blank', 'noopener');
+      window.open('https://wa.me/584242249926?text=' + encodeURIComponent(brief.fullText), '_blank', 'noopener');
       showFeedback('Se abrió WhatsApp con tu solicitud prellenada. Si no se abrió la ventana, escríbenos directo al +58 424-224-9926.');
     }
 
@@ -1447,8 +946,7 @@
       if (!form.reportValidity()) return;
       var brief = buildBriefText();
       var subject = 'Solicitud de Cotización — ' + brief.servicio + ' (' + brief.nombre + ')';
-      var mailto = 'mailto:groucho300@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(brief.fullText);
-      window.location.href = mailto;
+      window.location.href = 'mailto:groucho300@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(brief.fullText);
       showFeedback('Se abrió tu cliente de correo con el mensaje listo para enviar a groucho300@gmail.com.');
     }
   </script>
